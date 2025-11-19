@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนะนำถ้ำในประเทศไทย</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Prompt", sans-serif;
+            background: #f6f6f6;
+            line-height: 1.6;
+        }
+
+        /* เมนูบาร์ */
+        .navbar {
+            background: #1e3d59;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .navbar a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+        .navbar a:hover {
+            background: #16324f;
+        }
+
+        /* ส่วนหัวเว็บ */
+        .header {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://img.kapook.com/u/2018/supattra_wat/tham1/c4.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            animation: fadeInDown 1s;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* เนื้อหา */
+        .content {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .content h2 {
+            color: #1e3d59;
+            margin: 30px 0 20px 0;
+            font-size: 32px;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 10px;
+        }
+
+        /* สไลด์โชว์ */
+        .slideshow-container {
+            max-width: 700px;
+            position: relative;
+            margin: 30px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .mySlides {
+            display: none;
+            animation: fadeIn 1s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        .dot-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .dot {
+            height: 12px;
+            width: 12px;
+            margin: 3px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .active, .dot:hover {
+            background-color: #1e3d59;
+            transform: scale(1.2);
+        }
+
+        /* การ์ดรายการถ้ำ */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 0;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card h3 {
+            color: #1e3d59;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .card-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: #f8f9fa;
+            padding: 0 20px;
+        }
+
+        .card-details.show {
+            max-height: 500px;
+            padding: 20px;
+        }
+
+        .card-details ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card-details li {
+            padding: 8px 0;
+            color: #333;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .card-details li:last-child {
+            border-bottom: none;
+        }
+
+        .expand-btn {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .expand-btn:hover {
+            background: #e67e22;
+            transform: scale(1.05);
+        }
+
+        /* ติดต่อ */
+        .contact-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .contact-section p {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #1e3d59, #f39c12);
+            margin: 40px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .navbar a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .content h2 {
+                font-size: 24px;
+            }
+
+            .mySlides img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- เมนูบาร์ -->
+    <div class="navbar">
+        <a href="#home">หน้าแรก</a>
+        <a href="#slideshow">ภาพสไลด์</a>
+        <a href="#list">รายชื่อถ้ำ</a>
+        <a href="#contact">ติดต่อ</a>
+    </div>
+
+    <!-- ส่วนหัวเว็บ -->
+    <div class="header" id="home">
+        <h1>🏞️ แนะนำถ้ำในประเทศไทย</h1>
+    </div>
+
+    <!-- เนื้อหา -->
+    <div class="content">
+
+        <h2 id="slideshow">📸 ถ้ำในประเทศไทย</h2>
+
+        <!-- สไลด์โชว์ -->
+        <div class="slideshow-container">
+            <div class="mySlides">
+                <img src="https://www.wiangthoeng.go.th/filesAttach/travel/1683001997.jpg" alt="ถ้ำหลวง">
+                <div class="slide-caption">ถ้ำหลวง - ขุนน้ำนางนอน</div>
+            </div>
+            <div class="mySlides">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSA5417Dzij-mnSWlgPHhjihdJZ1szeblFtzw&s" alt="ถ้ำพระยานคร">
+                <div class="slide-caption">ถ้ำพระยานคร</div>
+            </div>
+            <div class="mySlides">
+                <img src="https://kongthaijeen.com/wp-content/uploads/2025/02/BB358084-D2A3-41A0-BD4A-77548A9661F9.jpeg" alt="ถ้ำนาคา">
+                <div class="slide-caption">ถ้ำนาคา - นครพนม</div>
+            </div>
+        </div>
+
+        <div class="dot-container">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+
+        <hr>
+
+        <!-- รายการถ้ำ -->
+        <h2 id="list">🗺️ รายชื่อถ้ำที่น่าสนใจ</h2>
+
+        <div class="card" onclick="toggleDetails(this)">
+            <img src="https://www.isranews.org/article/images/30062563gov-8.jpg" alt="ถ้ำหลวง">
+            <div class="card-content">
+                <h3>ถ้ำหลวง-ขุนน้ำนางนอน (เชียงราย)</h3>
+                <p>เป็นถ้ำที่มีชื่อเสียงระดับโลก โด่งดังจากเหตุการณ์กู้ภัยทีมหมูป่าอคาเดมี</p>
+                <button class="expand-btn">ดูรายละเอียดเพิ่มเติม ▼</button>
+                <div class="card-details">
+                    <ul>
+                        <li>📍 <strong>ที่อยู่:</strong> อุทยานแห่งชาติขุนน้ำนางนอน จ.เชียงราย</li>
+                        <li>🌡️ <strong>อุณหภูมิ:</strong> 15-25°C ตลอดทั้งปี</li>
+                        <li>⭐ <strong>ไฮไลท์:</strong> ถ้ำยาวกว่า 10 กม. สวยงามและท้าทาย</li>
+                        <li>🚗 <strong>การเดินทาง:</strong> ห่างจากตัวเมืองเชียงราย 70 กม.</li>
+                        <li>💰 <strong>ค่าเข้าชม:</strong> ฟรี (แต่ต้องมีไกด์นำเข้า)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="toggleDetails(this)">
+            <img src="https://www.therockhuahin.com/wp-content/uploads/2025/01/11.2-%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%99%E0%B9%88%E0%B8%B2%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B9%83%E0%B8%99%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3-1024x683.webp" alt="ถ้ำพระยานคร">
+            <div class="card-content">
+                <h3>ถ้ำพระยานคร (ประจวบคีรีขันธ์)</h3>
+                <p>มีพระที่นั่งคูหาคฤหาสน์กลางถ้ำ สวยงามโดดเด่นเมื่อแสงแดดส่องลงมา</p>
+                <button class="expand-btn">ดูรายละเอียดเพิ่มเติม ▼</button>
+                <div class="card-details">
+                    <ul>
+                        <li>📍 <strong>ที่อยู่:</strong> อุทยานแห่งชาติกุยบุรี จ.ประจวบคีรีขันธ์</li>
+                        <li>🌞 <strong>เวลาที่เหมาะ:</strong> 10.30-11.00 น. (แสงสวยที่สุด)</li>
+                        <li>⭐ <strong>ไฮไลท์:</strong> พระที่นั่งคูหาคฤหาสน์ สถาปัตยกรรมสวยงาม</li>
+                        <li>🥾 <strong>กิจกรรม:</strong> เดินป่า ถ่ายรูป ชมธรรมชาติ</li>
+                        <li>💰 <strong>ค่าเข้าชม:</strong> 200 บาท (ชาวต่างชาติ) 40 บาท (คนไทย)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" onclick="toggleDetails(this)">
+            <img src="https://kongthaijeen.com/wp-content/uploads/2025/02/BB358084-D2A3-41A0-BD4A-77548A9661F9.jpeg" alt="ถ้ำนาคา">
+            <div class="card-content">
+                <h3>ถ้ำนาคา (นครพนม)</h3>
+                <p>ลวดลายผนังถ้ำเหมือนเกล็ดพญานาค เป็นสถานที่ท่องเที่ยวศักดิ์สิทธิ์และธรรมชาติสวยงาม</p>
+                <button class="expand-btn">ดูรายละเอียดเพิ่มเติม ▼</button>
+                <div class="card-details">
+                    <ul>
+                        <li>📍 <strong>ที่อยู่:</strong> อำเภอบึงโขงหลง จ.บึงกาฬ (ใกล้นครพนม)</li>
+                        <li>🐉 <strong>ไฮไลท์:</strong> ลวดลายหินคล้ายเกล็ดนาค ตำนานพญานาค</li>
+                        <li>🎆 <strong>เทศกาล:</strong> บั้งไฟพญานาค (เดือนตุลาคม - ช่วงออกพรรษา)</li>
+                        <li>🚤 <strong>กิจกรรม:</strong> ล่องเรือโขง ชมวิวแม่น้ำโขง</li>
+                        <li>💰 <strong>ค่าเข้าชม:</strong> ฟรี</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- ติดต่อ -->
+        <div class="contact-section" id="contact">
+            <h2>📩 ติดต่อ</h2>
+            <p>📧 <strong>อีเมล:</strong> pitchaphongtadsa@gmail.com</p>
+            <p>👤 <strong>ผู้จัดทำ:</strong> นายพิชญพงศ์ ทัดสา ม.4/1 เลขที่ 6</p>
+            <p>🏫 <strong>โรงเรียน:</strong> โรงเรียนเรณูนครวิทยานุกูล จังหวัดนครพนม</p>
+        </div>
+
+    </div>
+
+    <script>
+        // สไลด์โชว์อัตโนมัติ
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            slideIndex++;
+            if (slideIndex > slides.length) { 
+                slideIndex = 1;
+            }
+
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+
+            setTimeout(showSlides, 4000); // เปลี่ยนทุก 4 วินาที
+        }
+
+        // คลิกเลือกสไลด์
+        function currentSlide(n) {
+            slideIndex = n - 1;
+            showSlides();
+        }
+
+        // Toggle รายละเอียดการ์ด
+        function toggleDetails(card) {
+            const details = card.querySelector('.card-details');
+            const btn = card.querySelector('.expand-btn');
+            
+            if (details.classList.contains('show')) {
+                details.classList.remove('show');
+                btn.textContent = 'ดูรายละเอียดเพิ่มเติม ▼';
+            } else {
+                // ปิดการ์ดอื่นๆ ก่อน
+                document.querySelectorAll('.card-details').forEach(d => {
+                    d.classList.remove('show');
+                });
+                document.querySelectorAll('.expand-btn').forEach(b => {
+                    b.textContent = 'ดูรายละเอียดเพิ่มเติม ▼';
+                });
+                
+                // เปิดการ์ดที่คลิก
+                details.classList.add('show');
+                btn.textContent = 'ซ่อนรายละเอียด ▲';
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
